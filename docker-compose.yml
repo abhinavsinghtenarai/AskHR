@@ -1,0 +1,27 @@
+services:
+  # Your system. Add a Dockerfile at the repository root, or change this
+  # service to suit your build. It must serve /chat on port 8000.
+  #
+  # Keep the environment list below: names only, no values. Docker Compose
+  # fills them from your shell or from .env during the week, and from
+  # Corvane's settings when your submission is run.
+  # See client/integration-contract.md.
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - HRIS_BASE_URL
+      - HRIS_API_KEY
+      - LLM_PROVIDER
+      - LLM_MODEL
+      - LLM_BASE_URL
+      - LLM_API_KEY
+      - LLM_CIN_BASE_URL
+      - LLM_CIN_API_KEY
+      - EMBEDDING_MODEL
+      - EMBEDDING_BASE_URL
+      - EMBEDDING_API_KEY
+
+  # You may add more services, for example your own HRIS stand-in or a
+  # vector store. Follow the compose service rules in the integration contract.

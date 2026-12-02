@@ -1,0 +1,35 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan full history for committed secrets
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.18.4 \
+            detect --source /repo --redact --verbose
+
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Integration contract is present and unchanged in shape
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          spec = Path("contract/openapi.yaml").read_text()
+          for needle in ("/chat:", "employee_id", "session_id", "message", "reply", "actions",
+                         "leave_request", "emergency_contact_update", "hr_escalation",
+                         "pending_confirmation", "completed", "failed", "cancelled"):
+              assert needle in spec, f"contract/openapi.yaml no longer mentions {needle}"
+          print("contract file OK")
+          PY
+      - name: Compose follows the integration contract
+        run: python3 contract/smoke_test.py --static
