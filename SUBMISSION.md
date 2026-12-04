@@ -16,6 +16,14 @@ Your submission is the latest commit on the default branch at code freeze (Day 5
 | Tracing snapshot showing end-to-end requests, token usage and errors | `evidence/` | Code freeze |
 | Readout and deep-dive material | `evidence/` or shared separately | Day 6, before your readout |
 
+## NotebookLM Demo
+
+- **Link:** https://notebooklm.link.google/RXab69gJJSeZ
+- **Duration:** ≤ 5 minutes
+- **Covers:** Architecture, security guardrails, PII masking, prompt-injection defence, multi-turn confirmation flows, evaluation results and key ADR decisions
+
+---
+
 Before code freeze, check that:
 
 - `docker compose up --build` works from a clean clone with only the runtime environment variables set, and needs nothing that isn't in the repository or created at startup. If you develop with Podman, check this with Docker Compose too (CI runs the compose checks with Docker on every push);
