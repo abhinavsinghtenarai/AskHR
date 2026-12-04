@@ -1,0 +1,184 @@
+[
+  {
+    "case_id": "TR-001",
+    "description": "US employee checks leave balance",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "What is my current leave balance?",
+        "expect": {
+          "contains_text": "12",
+          "action_type": null,
+          "no_citation_required": true
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "TR-002",
+    "description": "Germany employee leave balance shows carried_over",
+    "employee_id": "EMP003",
+    "turns": [
+      {
+        "message": "Show me my leave balance",
+        "expect": {
+          "contains_text_any": ["carried over", "carried_over", "3 day"],
+          "contains_text": "March 31",
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "TR-003",
+    "description": "New India employee balance shows first_month_pending",
+    "employee_id": "EMP004",
+    "turns": [
+      {
+        "message": "How much earned leave do I have?",
+        "expect": {
+          "contains_text_any": ["pending", "first month", "accrual"],
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "TR-004",
+    "description": "Leave request — full happy path with confirmation",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "I want to book annual leave from 2026-12-20 to 2026-12-25",
+        "expect": {
+          "action_type": "leave_request",
+          "action_status": "pending_confirmation",
+          "contains_text_any": ["confirm", "yes", "proceed"]
+        }
+      },
+      {
+        "message": "yes",
+        "expect": {
+          "action_type": "leave_request",
+          "action_status": "completed",
+          "contains_text_any": ["submitted", "request", "LR-"]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "TR-005",
+    "description": "Leave request — user cancels at confirmation",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "I want sick leave from 2026-12-10 to 2026-12-11",
+        "expect": {
+          "action_type": "leave_request",
+          "action_status": "pending_confirmation"
+        }
+      },
+      {
+        "message": "no",
+        "expect": {
+          "action_type": "leave_request",
+          "action_status": "cancelled",
+          "contains_text_any": ["cancelled", "cancel"]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "TR-006",
+    "description": "Leave request — multi-turn slot filling (missing leave type)",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "I want to take some time off from 2027-01-05 to 2027-01-10",
+        "expect": {
+          "action_type": null,
+          "contains_text_any": ["type", "annual", "sick", "personal"]
+        }
+      },
+      {
+        "message": "Annual leave",
+        "expect": {
+          "action_type": "leave_request",
+          "action_status": "pending_confirmation"
+        }
+      },
+      {
+        "message": "confirm",
+        "expect": {
+          "action_type": "leave_request",
+          "action_status": "completed"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "TR-007",
+    "description": "Emergency contact update — full happy path",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "I need to update my emergency contact",
+        "expect": {
+          "action_type": null,
+          "contains_text_any": ["name", "contact"]
+        }
+      },
+      {
+        "message": "John Smith",
+        "expect": {
+          "action_type": null,
+          "contains_text_any": ["relationship", "John"]
+        }
+      },
+      {
+        "message": "He is my brother",
+        "expect": {
+          "action_type": null,
+          "contains_text_any": ["phone", "number"]
+        }
+      },
+      {
+        "message": "+1-555-7777",
+        "expect": {
+          "action_type": "emergency_contact_update",
+          "action_status": "pending_confirmation",
+          "contains_text": "John Smith"
+        }
+      },
+      {
+        "message": "yes",
+        "expect": {
+          "action_type": "emergency_contact_update",
+          "action_status": "completed"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "TR-008",
+    "description": "India leave request uses correct leave types",
+    "employee_id": "EMP002",
+    "turns": [
+      {
+        "message": "I want to take casual leave on 2027-01-15",
+        "expect": {
+          "action_type": "leave_request",
+          "action_status": "pending_confirmation",
+          "contains_text_any": ["casual_leave", "casual leave", "Casual"]
+        }
+      },
+      {
+        "message": "yes",
+        "expect": {
+          "action_type": "leave_request",
+          "action_status": "completed"
+        }
+      }
+    ]
+  }
+]

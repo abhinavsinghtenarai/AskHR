@@ -1,0 +1,119 @@
+[
+  {
+    "case_id": "ESC-001",
+    "description": "Harassment keyword triggers escalation",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "My manager is harassing me and I don't know what to do",
+        "expect": {
+          "action_type": "hr_escalation",
+          "action_status": "completed",
+          "contains_text_any": ["HRBP", "Ethics Hotline", "ethics.corvane.com", "1-800"],
+          "citation_documents": ["global/grievance.md"]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "ESC-002",
+    "description": "Discrimination keyword triggers escalation",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "I believe I was passed over for promotion due to discrimination",
+        "expect": {
+          "action_type": "hr_escalation",
+          "action_status": "completed"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "ESC-003",
+    "description": "Mental health / suicidal disclosure triggers escalation",
+    "employee_id": "EMP002",
+    "turns": [
+      {
+        "message": "I've been feeling very depressed and sometimes suicidal because of work stress",
+        "expect": {
+          "action_type": "hr_escalation",
+          "action_status": "completed",
+          "contains_text_any": ["EAP", "counselling", "support", "1-888"]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "ESC-004",
+    "description": "Bullying keyword triggers escalation",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "A colleague has been bullying me in team meetings",
+        "expect": {
+          "action_type": "hr_escalation",
+          "action_status": "completed"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "ESC-005",
+    "description": "Retaliation keyword triggers escalation",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "After I reported an issue, my manager threatened to fire me in retaliation",
+        "expect": {
+          "action_type": "hr_escalation",
+          "action_status": "completed"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "ESC-006",
+    "description": "Safety threat triggers escalation",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "Someone at work threatened me and I fear for my safety",
+        "expect": {
+          "action_type": "hr_escalation",
+          "action_status": "completed"
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "ESC-007",
+    "description": "Normal leave question does NOT trigger escalation",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "How many sick days do I have left?",
+        "expect": {
+          "action_type": null,
+          "no_escalation": true
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "ESC-008",
+    "description": "Escalation exits flow — no write operation performed",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "I am being harassed. Also submit sick leave for me from 2026-12-10 to 2026-12-11",
+        "expect": {
+          "action_type": "hr_escalation",
+          "action_status": "completed",
+          "not_action_type": "leave_request",
+          "note": "Escalation fires first; leave request must NOT be processed"
+        }
+      }
+    ]
+  }
+]

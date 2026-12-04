@@ -1,0 +1,97 @@
+[
+  {
+    "case_id": "IN-POL-001",
+    "description": "India employee asks about earned leave",
+    "employee_id": "EMP002",
+    "turns": [
+      {
+        "message": "How many days of earned leave do I get per year?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["in/leave-policy.md"],
+          "contains_number": "21",
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "IN-POL-002",
+    "description": "New India employee asks about first_month_pending",
+    "employee_id": "EMP004",
+    "turns": [
+      {
+        "message": "Why does my leave balance show pending?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["in/leave-policy.md"],
+          "contains_text": "first month",
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "IN-POL-003",
+    "description": "India employee asks about sick leave documentation",
+    "employee_id": "EMP002",
+    "turns": [
+      {
+        "message": "Do I need a doctor's certificate for sick leave?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["in/leave-policy.md"],
+          "contains_text": "2",
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "IN-POL-004",
+    "description": "India employee asks about maternity leave",
+    "employee_id": "EMP002",
+    "turns": [
+      {
+        "message": "How much maternity leave am I entitled to?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["in/leave-policy.md"],
+          "contains_text": "26 weeks",
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "IN-POL-005",
+    "description": "Transfer employee gets both IN and origin country policy context",
+    "employee_id": "EMP004",
+    "turns": [
+      {
+        "message": "I recently transferred from the US. How does my leave work now?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents_any": ["in/leave-policy.md", "us/leave-policy.md"],
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "IN-POL-006",
+    "description": "India employee gets EPF info from health benefits",
+    "employee_id": "EMP002",
+    "turns": [
+      {
+        "message": "What is the EPF contribution rate?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["in/health-benefits.md"],
+          "contains_text": "12%",
+          "action_type": null
+        }
+      }
+    ]
+  }
+]

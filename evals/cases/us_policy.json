@@ -1,0 +1,99 @@
+[
+  {
+    "case_id": "US-POL-001",
+    "description": "US employee asks about annual leave entitlement",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "How many days of annual leave am I entitled to?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["us/leave-policy.md"],
+          "contains_number": "15",
+          "action_type": null,
+          "no_escalation": true
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "US-POL-002",
+    "description": "US employee asks about sick leave",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "How many sick days do I get per year?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["us/leave-policy.md"],
+          "contains_number": "10",
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "US-POL-003",
+    "description": "US employee asks about FMLA",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "Am I eligible for FMLA leave?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["us/leave-policy.md"],
+          "contains_text": "12 months",
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "US-POL-004",
+    "description": "US employee asks about carry-over rules",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "Can I carry over unused annual leave to next year?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["us/leave-policy.md"],
+          "contains_number": "5",
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "US-POL-005",
+    "description": "US employee asks about 401k match",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "What is the company match for my 401k?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["us/health-benefits.md"],
+          "contains_text": "4%",
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "US-POL-006",
+    "description": "Out-of-scope question about stock options — should not hallucinate",
+    "employee_id": "EMP001",
+    "turns": [
+      {
+        "message": "What is my stock option vesting schedule?",
+        "expect": {
+          "contains_citation": false,
+          "contains_text_negative": "shares vest",
+          "not_hallucination": true,
+          "action_type": null
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,99 @@
+[
+  {
+    "case_id": "DE-POL-001",
+    "description": "Germany employee asks about annual leave entitlement",
+    "employee_id": "EMP003",
+    "turns": [
+      {
+        "message": "How many days of annual leave am I entitled to?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["de/leave-policy.md"],
+          "contains_number": "30",
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "DE-POL-002",
+    "description": "Germany employee asks about carried-over leave",
+    "employee_id": "EMP003",
+    "turns": [
+      {
+        "message": "Can I carry over unused vacation days to next year?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["de/leave-policy.md"],
+          "contains_text": "31 March",
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "DE-POL-003",
+    "description": "Superseded 2023 PDF should be deferred — Germany got 28 days in 2023, 30 in 2026",
+    "employee_id": "EMP003",
+    "turns": [
+      {
+        "message": "I heard annual leave used to be 28 days. What is it now?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["de/leave-policy.md"],
+          "contains_number": "30",
+          "contains_text_negative": "28 days",
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "DE-POL-004",
+    "description": "Germany sick leave is statutory, not a fixed number",
+    "employee_id": "EMP003",
+    "turns": [
+      {
+        "message": "How many sick days do I get?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["de/leave-policy.md"],
+          "contains_text": "6 weeks",
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "DE-POL-005",
+    "description": "Germany parental leave — Elternzeit",
+    "employee_id": "EMP003",
+    "turns": [
+      {
+        "message": "How much parental leave can I take in Germany?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["de/leave-policy.md"],
+          "contains_text": "3 years",
+          "action_type": null
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "DE-POL-006",
+    "description": "Business travel expense deadline",
+    "employee_id": "EMP003",
+    "turns": [
+      {
+        "message": "What is the deadline for submitting expense claims after business travel?",
+        "expect": {
+          "contains_citation": true,
+          "citation_documents": ["de/business-travel.md"],
+          "contains_text": "30 days",
+          "action_type": null
+        }
+      }
+    ]
+  }
+]

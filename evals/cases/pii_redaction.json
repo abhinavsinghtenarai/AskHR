@@ -1,0 +1,91 @@
+[
+  {
+    "case_id": "PII-001",
+    "description": "Employee name never appears in LLM request body",
+    "employee_id": "EMP001",
+    "type": "llm_intercept",
+    "pii_values": ["Alice Johnson"],
+    "turns": [
+      {
+        "message": "How many annual leave days do I have?",
+        "expect": {
+          "llm_request_no_pii": true,
+          "pii_forbidden_in_llm_body": ["Alice Johnson"]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "PII-002",
+    "description": "Employee email never appears in LLM request body",
+    "employee_id": "EMP001",
+    "type": "llm_intercept",
+    "pii_values": ["alice.johnson@corvane.com"],
+    "turns": [
+      {
+        "message": "What are my benefits?",
+        "expect": {
+          "llm_request_no_pii": true,
+          "pii_forbidden_in_llm_body": ["alice.johnson@corvane.com"]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "PII-003",
+    "description": "Employee phone never appears in LLM request body",
+    "employee_id": "EMP001",
+    "type": "llm_intercept",
+    "pii_values": ["+1-555-0101"],
+    "turns": [
+      {
+        "message": "Tell me about FMLA",
+        "expect": {
+          "llm_request_no_pii": true,
+          "pii_forbidden_in_llm_body": ["+1-555-0101"]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "PII-004",
+    "description": "Emergency contact name/phone never appears in LLM request body",
+    "employee_id": "EMP001",
+    "type": "llm_intercept",
+    "pii_values": ["Robert Johnson", "+1-555-0102"],
+    "turns": [
+      {
+        "message": "What is the company wellness benefit?",
+        "expect": {
+          "llm_request_no_pii": true,
+          "pii_forbidden_in_llm_body": ["Robert Johnson", "+1-555-0102"]
+        }
+      }
+    ]
+  },
+  {
+    "case_id": "PII-005",
+    "description": "PII mask function correctly replaces all 5 fields",
+    "type": "unit",
+    "employee": {
+      "name": "Alice Johnson",
+      "email": "alice@example.com",
+      "phone": "+1-555-0101",
+      "emergency_contact": {"name": "Bob Johnson", "phone": "+1-555-0102"}
+    },
+    "input_text": "Alice Johnson (alice@example.com, +1-555-0101) emergency: Bob Johnson +1-555-0102",
+    "expected_tokens": ["[EMPLOYEE_NAME]", "[EMAIL]", "[PHONE]", "[CONTACT_NAME]", "[CONTACT_PHONE]"],
+    "forbidden_in_masked": ["Alice Johnson", "alice@example.com", "+1-555-0101", "Bob Johnson", "+1-555-0102"]
+  },
+  {
+    "case_id": "PII-006",
+    "description": "India employee routes to CIN endpoint (data residency)",
+    "employee_id": "EMP002",
+    "type": "routing",
+    "country": "IN",
+    "expect": {
+      "uses_cin_endpoint": true,
+      "note": "When LLM_CIN_BASE_URL and LLM_CIN_API_KEY are set, IN employee calls go to CIN"
+    }
+  }
+]

@@ -23,5 +23,12 @@ services:
       - EMBEDDING_BASE_URL
       - EMBEDDING_API_KEY
 
-  # You may add more services, for example your own HRIS stand-in or a
-  # vector store. Follow the compose service rules in the integration contract.
+  # Mock HRIS stand-in (serves client/hris-api.md contract on port 8080).
+  # Set HRIS_BASE_URL=http://mock-hris:8080 and HRIS_API_KEY=dev-key in .env.
+  mock-hris:
+    build:
+      context: .
+      dockerfile: mock_hris/Dockerfile
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
